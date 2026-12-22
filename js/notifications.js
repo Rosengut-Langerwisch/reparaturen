@@ -14,7 +14,7 @@ function renderNews(){
  box.innerHTML=items.length?items.map(x=>{
   const c=S.cases.find(y=>String(y.id)===String(x.FallID));
   const type=String(x[typeField]||''),txt=String(x.Text||''),low=txt.toLowerCase();
-  const who=x.AutorName||x.Autor||'Unbekannt',whoLink=newsPersonLink(who,x.Autor||who),cl=newsCaseLink(c.id);
+  const who=x.AutorName||x.Autor||'Unbekannt',whoLink=S.sharedEmails.includes(String(x.Autor||'').toLowerCase())?esc(who):newsPersonLink(who,x.Autor||who),cl=newsCaseLink(c.id);
   let line;
   if(type==='Kommentar'||type==='Notiz'){const short=txt.length>90?txt.slice(0,90).trim()+'…':txt;line=`${cl} kommentiert von ${whoLink}${short?`: „${esc(short)}“`:' (Foto)'}`}
   else if(low.includes('erstellt'))line=`${cl} erstellt von ${whoLink}`;

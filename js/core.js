@@ -16,12 +16,15 @@ async function initApp(){
  const admins=await pages(`/sites/${S.site.id}/lists/${S.lists.Admins.id}/items?$expand=fields&$top=200`);
  S.adminEmails=admins.map(x=>String(x.fields?.Title||'').trim().toLowerCase()).filter(Boolean);
   S.admin=S.adminEmails.includes(String(S.account.username||'').toLowerCase());
+ if(S.lists['Terminals']){const terms=await pages(`/sites/${S.site.id}/lists/${S.lists['Terminals'].id}/items?$expand=fields&$top=200`);S.sharedEmails=terms.map(x=>String(x.fields?.Title||'').trim().toLowerCase()).filter(Boolean)}
+ S.shared=S.sharedEmails.includes(String(S.account.username||'').toLowerCase());if(S.shared)S.admin=false;
  const empCols=await api(`/sites/${S.site.id}/lists/${S.lists.Mitarbeiter.id}/columns?$select=name,displayName`);
  const empCol=(label)=>((empCols.value||[]).find(c=>(c.displayName||'').toLowerCase()===label.toLowerCase()||(c.name||'').toLowerCase()===label.toLowerCase())||{}).name;
  S.employeeNameField=empCol('MitarbeiterName')||'MitarbeiterName';S.employeeRoleField=empCol('Rolle')||'Rolle';
  const accountName=S.account.name||S.account.username||'';const accountParts=accountName.trim().split(/\s+/).filter(Boolean);const initials=(accountParts.length>1?[accountParts[0],accountParts[accountParts.length-1]]:[accountParts[0]||'']).map(v=>v.charAt(0)).join('').toUpperCase()||'•';$('profileBtn').textContent=initials;$('profileName').textContent=S.account.name||S.account.username||'';$('profileEmail').textContent=S.account.username||'';$('profileBtn').classList.remove('hidden');$('profileBtn').onclick=toggleProfileMenu;$('myCasesBtn').onclick=showMyCases;$('logout').onclick=()=>S.app.logoutRedirect({account:S.account});$('homeBtn').classList.remove('hidden');$('homeBtn').onclick=()=>go('home');$('notificationBtn').classList.remove('hidden');$('notificationBtn').onclick=toggleNotifications;
- $('logout').onclick=()=>S.app.logoutRedirect({account:S.account});$('greeting').textContent='Hallo '+(S.account.name||'!');$('role').textContent=S.admin?'Administrator':'Mitarbeiter';
+ $('logout').onclick=()=>S.app.logoutRedirect({account:S.account});$('greeting').textContent=S.shared?'Willkommen!':'Hallo '+(S.account.name||'!');$('role').textContent=S.shared?'Terminal (gemeinsames Konto)':(S.admin?'Administrator':'Mitarbeiter');
  $('app').classList.remove('hidden');
+ if(S.shared){$('notificationBtn').classList.add('hidden');$('myCasesBtn').classList.add('hidden')}
  renderTiles();
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
  $('brandHome').onclick=e=>{e.preventDefault();go('home')};

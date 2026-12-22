@@ -13,7 +13,7 @@
 <div id="homeMenu"><h1 id="greeting">Hallo!</h1><p class="sub">Was möchtest du heute erledigen?</p><div id="role" class="muted"></div>
 <div class="home-layout"><nav class="tiles" id="homeTiles"></nav><aside id="newsBox" class="news-box"><h3>Neuigkeiten</h3><div id="newsList"><p class="muted">Wird geladen …</p></div></aside></div></div>
 <section id="v-new" class="panel hidden"><div class="page-title" style="margin-bottom:16px"><button type="button" class="page-back" data-home aria-label="Zur Startseite" title="Zur Startseite">‹</button><h2>Neuen Reparaturfall melden</h2></div>
-<form id="newForm"><div class="grid">
+<form id="newForm"><div class="grid"><div class="field hidden" id="newNameField"><label>Dein Name *</label><input id="newName" maxlength="80" autocomplete="off" placeholder="Vor- und Nachname"></div>
 <div class="field"><label>Was ist das Problem? *</label><input id="title" required maxlength="180" placeholder="Kurze Beschreibung"></div>
 <div class="field"><label>Bereich *</label><select id="area" required><option value="">Bitte auswählen</option><option>Haus 8</option><option>Lager 1</option><option>Kasse</option><option>Café</option><option>Sonstiges</option></select></div>
 <div class="field"><label>Priorität *</label><select id="priority"><option>Dringend</option><option value="Mittel" selected>Mittel</option><option>Niedrig</option></select></div>

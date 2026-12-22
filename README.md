@@ -40,3 +40,10 @@ Neue SharePoint-Listen müssen in `js/core.js` in der Prüfliste (`for(const n o
 
 Hinweis: Alle Skripte teilen sich einen gemeinsamen Namensraum. Funktionsnamen daher eindeutig wählen
 (z. B. mit Präfix `brett…`) und keine Namen wie `history`, `status`, `name`, `top` oder `location` verwenden.
+
+## Terminal mit gemeinsamem Konto
+
+Optional: SharePoint-Liste **„Terminals“** anlegen (Standardspalte `Title`) und dort die E-Mail-Adresse des gemeinsamen Kontos eintragen.
+Ist dieses Konto angemeldet, muss bei neuen Fällen und Kommentaren ein Name eingegeben werden (Feld „Dein Name“).
+Das Konto wird nie Admin, erscheint nicht in der Team-Liste und kann Fälle nicht nachträglich bearbeiten.
+Ohne die Liste „Terminals“ verhält sich die App wie bisher.
